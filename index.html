@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUMPULAN APLIKASI TRADING TERPERCAYA — Portal Investasi Resmi</title>
+    <!-- FontAwesome Icons & Google Fonts -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0f2957;
+            --bg-gradient: radial-gradient(circle at 12% 14%, rgba(56, 239, 255, 0.36) 0%, transparent 46%),
+                           radial-gradient(circle at 88% 18%, rgba(74, 222, 128, 0.30) 0%, transparent 44%),
+                           radial-gradient(circle at 76% 84%, rgba(251, 113, 133, 0.28) 0%, transparent 48%),
+                           radial-gradient(circle at 22% 86%, rgba(253, 224, 71, 0.28) 0%, transparent 45%),
+                           linear-gradient(135deg, #172554 0%, #1d4ed8 52%, #0369a1 100%);
+            --card-bg: linear-gradient(155deg, rgba(30, 58, 138, 0.90) 0%, rgba(15, 23, 42, 0.96) 100%);
+            --electric-blue: #38efff;
+            --sky-blue: #7dd3fc;
+            --mint-lime: #4ade80;
+            --cyber-pink: #fb7185;
+            --gold-accent: #fde047;
+            --text-light: #ffffff;
+            --text-muted: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Bright Trading Grid Pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.075) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+            background-size: 44px 44px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Ambient Floating Aurora Orbs */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(85px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            animation: floatOrb 14s ease-in-out infinite alternate;
+        }
+
+        .orb-1 {
+            width: 360px;
+            height: 360px;
+            background: #38efff;
+            top: -80px;
+            left: -80px;
+        }
+
+        .orb-2 {
+            width: 340px;
+            height: 340px;
+            background: #fde047;
+            bottom: 10%;
+            right: -90px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 35px) scale(1.12); }
+        }
+
+        /* =========================================================
+           ANIMASI PEMBUKA: DUA PINTU MENYILANG (CROSSED DOORS)
+           ========================================================= */
+        .door-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .door-panel {
+            position: absolute;
+            top: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(160deg, #172554 0%, #1d4ed8 52%, #0284c7 100%);
+            display: flex;
+            align-items: center;
+            box-shadow: 0 0 55px rgba(0, 0, 0, 0.65);
+            will-change: transform;
+        }
+
+        .door-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .door-left {
+            left: 0;
+            justify-content: flex-end;
+            border-right: 3px solid var(--electric-blue);
+            box-shadow: 10px 0 35px rgba(56, 239, 255, 0.45);
+            animation: crossDoorLeft 1.6s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .door-right {
+            right: 0;
+            justify-content: flex-start;
+            border-left: 3px solid var(--gold-accent);
+            box-shadow: -10px 0 35px rgba(253, 224, 71, 0.42);
+            animation: crossDoorRight 1.6s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+        }
+
+        .door-badge {
+            position: relative;
+            z-index: 2;
+            padding: 1.2rem;
+            background: rgba(15, 23, 42, 0.92);
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .door-left .door-badge {
+            border: 2px solid var(--electric-blue);
+            border-right: none;
+            color: var(--electric-blue);
+            border-radius: 16px 0 0 16px;
+            padding-right: 0.75rem;
+            box-shadow: 0 0 25px rgba(56, 239, 255, 0.5);
+        }
+
+        .door-right .door-badge {
+            border: 2px solid var(--gold-accent);
+            border-left: none;
+            color: var(--gold-accent);
+            border-radius: 0 16px 16px 0;
+            padding-left: 0.75rem;
+            box-shadow: 0 0 25px rgba(253, 224, 71, 0.48);
+        }
+
+        @keyframes crossDoorLeft {
+            0% { transform: translateX(0); z-index: 2; }
+            38% { transform: translateX(18%); z-index: 2; }
+            52% { transform: translateX(18%); z-index: 2; }
+            100% { transform: translateX(-105%); z-index: 2; }
+        }
+
+        @keyframes crossDoorRight {
+            0% { transform: translateX(0); z-index: 1; }
+            38% { transform: translateX(-18%); z-index: 1; }
+            52% { transform: translateX(-18%); z-index: 1; }
+            100% { transform: translateX(105%); z-index: 1; }
+        }
+
+        @keyframes fadeDown {
+            0% { opacity: 0; transform: translateY(-20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: translateY(25px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 16px rgba(56, 239, 255, 0.28); }
+            50% { box-shadow: 0 0 28px rgba(253, 224, 71, 0.45); }
+        }
+
+        /* =========================================================
+           LIVE MARKET TICKER BAR (PITA INFORMASI PASAR)
+           ========================================================= */
+        .market-ticker {
+            position: relative;
+            z-index: 2;
+            background: rgba(11, 19, 43, 0.88);
+            border-bottom: 1px solid rgba(56, 239, 255, 0.28);
+            overflow: hidden;
+            padding: 0.55rem 0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            opacity: 0;
+            animation: fadeDown 0.6s ease-out 0.9s forwards;
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            gap: 2.5rem;
+            animation: scrollTicker 32s linear infinite;
+        }
+
+        .market-ticker:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #e2e8f0;
+            white-space: nowrap;
+        }
+
+        .ticker-up {
+            color: #4ade80;
+            font-weight: 700;
+        }
+
+        .ticker-tag {
+            color: var(--gold-accent);
+            font-weight: 700;
+        }
+
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Header */
+        header {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(29, 78, 216, 0.72) 0%, rgba(15, 41, 87, 0.35) 100%);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+            text-align: center;
+            padding: 3rem 1.5rem 2.4rem;
+            opacity: 0;
+            animation: fadeDown 0.7s ease-out 0.95s forwards;
+        }
+
+        .header-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.42rem 1.2rem;
+            background: linear-gradient(90deg, rgba(56, 239, 255, 0.24), rgba(253, 224, 71, 0.24));
+            border: 1px solid var(--gold-accent);
+            border-radius: 50px;
+            color: var(--gold-accent);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: 2.35rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffffff 10%, #38efff 45%, #fde047 78%, #ffffff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 700px;
+            margin: 0 auto 1.6rem;
+            line-height: 1.6;
+        }
+
+        /* Hero Highlights Bar */
+        .hero-metrics {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-bottom: 1.7rem;
+        }
+
+        .metric-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.45rem 1rem;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+
+        .metric-pill i {
+            color: var(--electric-blue);
+        }
+
+        /* Controls Wrapper: Search + Filter */
+        .controls-area {
+            max-width: 860px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 460px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--electric-blue);
+            font-size: 0.95rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.72rem 2.6rem 0.72rem 2.65rem;
+            border-radius: 50px;
+            border: 1.5px solid rgba(56, 239, 255, 0.45);
+            background: rgba(15, 23, 42, 0.82);
+            color: #ffffff;
+            font-size: 0.88rem;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .search-input::placeholder {
+            color: #94a3b8;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 20px rgba(253, 224, 71, 0.35);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .clear-search:hover {
+            color: #ffffff;
+        }
+
+        /* Filter Kategori Bar */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.65rem;
+        }
+
+        .filter-btn {
+            background: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            padding: 0.5rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--electric-blue);
+            transform: translateY(-2px);
+        }
+
+        .filter-btn.active[data-filter="all"] {
+            background: linear-gradient(90deg, #38efff, #fde047);
+            color: #0b1120;
+            border-color: transparent;
+            box-shadow: 0 0 22px rgba(253, 224, 71, 0.55);
+        }
+
+        .filter-btn.active[data-filter="saham"] {
+            background: linear-gradient(90deg, #38efff, #7dd3fc);
+            color: #0b1120;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(56, 239, 255, 0.55);
+        }
+
+        .filter-btn.active[data-filter="reksadana"] {
+            background: linear-gradient(90deg, #4ade80, #2dd4bf);
+            color: #0b1120;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(74, 222, 128, 0.55);
+        }
+
+        .filter-btn.active[data-filter="kripto"] {
+            background: linear-gradient(90deg, #fb7185, #e879f9);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 0 20px rgba(251, 113, 133, 0.55);
+        }
+
+        /* Main Wrapper */
+        main {
+            position: relative;
+            z-index: 1;
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4rem;
+            flex: 1;
+        }
+
+        /* =========================================================
+           STACKED CARD SLIDER (TUMPUKAN KARTU INTERAKTIF)
+           ========================================================= */
+        .stack-showcase {
+            margin-bottom: 3.5rem;
+            padding: 2rem 1.5rem 2.3rem;
+            border-radius: 24px;
+            background: linear-gradient(145deg, rgba(30, 64, 175, 0.65), rgba(15, 23, 42, 0.85));
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(253, 224, 71, 0.45);
+            box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42), 0 0 28px rgba(56, 239, 255, 0.22);
+            opacity: 0;
+            animation: cardEntrance 0.7s ease-out 1.05s forwards;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .section-title-group h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title-group h2 i {
+            color: var(--gold-accent);
+        }
+
+        .section-title-group p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        .stack-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .stack-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid var(--electric-blue);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--electric-blue);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .stack-btn:hover {
+            background: linear-gradient(135deg, var(--electric-blue), var(--gold-accent));
+            color: #0b1120;
+            border-color: transparent;
+            transform: scale(1.08);
+            box-shadow: 0 0 20px rgba(56, 239, 255, 0.55);
+        }
+
+        .stack-counter {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            padding: 0.35rem 0.95rem;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid var(--gold-accent);
+        }
+
+        .stack-stage {
+            position: relative;
+            height: 345px;
+            max-width: 450px;
+            margin: 0 auto;
+            perspective: 1100px;
+            touch-action: pan-y;
+        }
+
+        .stack-card {
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            background: linear-gradient(155deg, #1e40af 0%, #0f172a 100%);
+            border: 2px solid var(--stack-accent, #38efff);
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.42s ease,
+                        box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .stack-card.is-top {
+            border-color: var(--gold-accent);
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52), 0 0 28px rgba(253, 224, 71, 0.38);
+        }
+
+        .stack-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 60%);
+            pointer-events: none;
+        }
+
+        .stack-top-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            color: var(--stack-accent, #38efff);
+        }
+
+        .stack-reg-badge {
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            background: rgba(253, 224, 71, 0.15);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: var(--gold-accent);
+            font-size: 0.68rem;
+        }
+
+        .stack-visual {
+            width: 100%;
+            height: 92px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem;
+        }
+
+        .stack-visual.logo-light {
+            background: #ffffff;
+        }
+
+        .stack-visual img {
+            max-height: 70px;
+            max-width: 85%;
+            object-fit: contain;
+        }
+
+        .stack-visual i {
+            font-size: 2.3rem;
+            color: var(--stack-accent, #38efff);
+        }
+
+        .stack-info h3 {
+            font-size: 1.32rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+        }
+
+        .stack-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .stack-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            z-index: 3;
+        }
+
+        .stack-visit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0.55rem 1.25rem;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--gold-accent), var(--stack-accent, #38efff));
+            color: #0b1120;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stack-visit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(253, 224, 71, 0.5);
+        }
+
+        .stack-next-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 0.52rem 0.95rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.26);
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+
+        .stack-next-chip:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        /* Directory Header */
+        .directory-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .directory-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .directory-header h2 i {
+            color: var(--electric-blue);
+        }
+
+        .result-status {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            background: rgba(15, 23, 42, 0.65);
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* =========================================================
+           GRID 15 APLIKASI (5 KESAMPING X 3 KEBAWAH)
+           ========================================================= */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.6rem;
+        }
+
+        .card {
+            --accent: #38efff;
+            --accent-soft: rgba(56, 239, 255, 0.18);
+            --accent-border: rgba(56, 239, 255, 0.48);
+            --accent-glow: rgba(56, 239, 255, 0.5);
+
+            background: var(--card-bg);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1.5px solid var(--accent-border);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            opacity: 0;
+            animation: cardEntrance 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .card[data-category="saham"] {
+            --accent: #38efff;
+            --accent-soft: rgba(56, 239, 255, 0.18);
+            --accent-border: rgba(56, 239, 255, 0.5);
+            --accent-glow: rgba(56, 239, 255, 0.52);
+        }
+
+        .card[data-category="reksadana"] {
+            --accent: #4ade80;
+            --accent-soft: rgba(74, 222, 128, 0.18);
+            --accent-border: rgba(74, 222, 128, 0.5);
+            --accent-glow: rgba(74, 222, 128, 0.52);
+        }
+
+        .card[data-category="kripto"] {
+            --accent: #fb7185;
+            --accent-soft: rgba(251, 113, 133, 0.18);
+            --accent-border: rgba(251, 113, 133, 0.5);
+            --accent-glow: rgba(251, 113, 133, 0.55);
+        }
+
+        .card.hidden-card {
+            display: none;
+        }
+
+        .card:nth-child(1) { animation-delay: 1.10s; }
+        .card:nth-child(2) { animation-delay: 1.14s; }
+        .card:nth-child(3) { animation-delay: 1.18s; }
+        .card:nth-child(4) { animation-delay: 1.22s; }
+        .card:nth-child(5) { animation-delay: 1.26s; }
+        .card:nth-child(6) { animation-delay: 1.30s; }
+        .card:nth-child(7) { animation-delay: 1.34s; }
+        .card:nth-child(8) { animation-delay: 1.38s; }
+        .card:nth-child(9) { animation-delay: 1.42s; }
+        .card:nth-child(10) { animation-delay: 1.46s; }
+        .card:nth-child(11) { animation-delay: 1.50s; }
+        .card:nth-child(12) { animation-delay: 1.54s; }
+        .card:nth-child(13) { animation-delay: 1.58s; }
+        .card:nth-child(14) { animation-delay: 1.62s; }
+        .card:nth-child(15) { animation-delay: 1.66s; }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.14), transparent);
+            transform: skewX(-25deg);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::after {
+            left: 150%;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--accent);
+            box-shadow: 0 20px 38px rgba(0, 0, 0, 0.5), 0 0 26px var(--accent-glow);
+        }
+
+        .reg-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 2;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.88);
+            color: var(--gold-accent);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+        }
+
+        .cat-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            font-size: 0.62rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 0.2rem 0.55rem;
+            border-radius: 6px;
+            background: rgba(15, 23, 42, 0.88);
+            color: var(--accent);
+            border: 1px solid var(--accent-border);
+        }
+
+        .card-img-wrapper {
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(180deg, rgba(29, 78, 216, 0.45) 0%, rgba(15, 23, 42, 0.55) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.7rem 1.25rem 1.1rem;
+            border-bottom: 1px solid var(--accent-border);
+            position: relative;
+        }
+
+        .card-img-wrapper.logo-box {
+            background: #ffffff;
+        }
+
+        .card-img-wrapper img {
+            max-width: 80%;
+            max-height: 78%;
+            object-fit: contain;
+            transition: transform 0.35s ease;
+        }
+
+        .icon-circle {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            border: 1.5px solid var(--accent-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.35s ease;
+        }
+
+        .card-icon {
+            font-size: 2.05rem;
+            color: var(--accent);
+            transition: transform 0.35s ease, color 0.35s ease;
+        }
+
+        .card:hover .card-img-wrapper img {
+            transform: scale(1.1);
+        }
+
+        .card:hover .icon-circle {
+            background: var(--accent);
+            box-shadow: 0 0 24px var(--accent-glow);
+            transform: scale(1.08);
+        }
+
+        .card:hover .card-icon {
+            color: #0b1120;
+        }
+
+        .card-content {
+            padding: 1.25rem 1rem 1.45rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+            letter-spacing: 0.3px;
+        }
+
+        .card-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.45rem 1rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--accent-border);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .badge {
+            background: var(--accent);
+            color: #0b1120;
+            border-color: transparent;
+            font-weight: 700;
+        }
+
+        /* Empty Search State */
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 3rem 1.5rem;
+            border-radius: 20px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px dashed rgba(56, 239, 255, 0.4);
+            margin-top: 1rem;
+        }
+
+        .empty-state i {
+            font-size: 2.2rem;
+            color: var(--gold-accent);
+            margin-bottom: 0.75rem;
+        }
+
+        /* Safety Tips Section */
+        .safety-banner {
+            margin-top: 3.5rem;
+            padding: 1.6rem 1.8rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(30, 58, 138, 0.65));
+            border: 1px solid rgba(56, 239, 255, 0.32);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+        }
+
+        .safety-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+        }
+
+        .safety-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: rgba(56, 239, 255, 0.16);
+            border: 1px solid rgba(56, 239, 255, 0.35);
+            color: var(--electric-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.05rem;
+        }
+
+        .safety-item h3 {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.2rem;
+        }
+
+        .safety-item p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        /* Footer */
+        footer {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(23, 37, 84, 0.92) 0%, #0f172a 100%);
+            color: #ffffff;
+            padding: 2.5rem 1.5rem;
+            margin-top: auto;
+            border-top: 2px solid var(--gold-accent);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            text-align: center;
+        }
+
+        .dev-title {
+            font-size: 0.95rem;
+            color: #f1f5f9;
+            letter-spacing: 0.5px;
+        }
+
+        .developers-box {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .dev-card {
+            background: linear-gradient(145deg, #1d4ed8, #1e3a8a);
+            border: 1.5px solid var(--electric-blue);
+            padding: 0.65rem 1.6rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #ffffff;
+            animation: pulseGlow 3s infinite;
+            transition: transform 0.3s ease;
+        }
+
+        .dev-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-accent);
+            color: var(--gold-accent);
+        }
+
+        .contact-section {
+            margin-top: 0.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .contact-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .ig-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 6px 20px rgba(220, 39, 67, 0.42);
+            transition: all 0.3s ease;
+        }
+
+        .ig-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(220, 39, 67, 0.6);
+        }
+
+        .ig-btn i {
+            font-size: 1.2rem;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
+            padding-top: 1.1rem;
+            width: 100%;
+            max-width: 680px;
+            line-height: 1.6;
+        }
+
+        /* Responsif Layar */
+        @media (max-width: 1200px) {
+            .grid-container { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        @media (max-width: 992px) {
+            .grid-container { grid-template-columns: repeat(3, 1fr); }
+            .safety-banner { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.65rem; }
+            .grid-container { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .door-badge { font-size: 1rem; padding: 0.8rem; }
+            .stack-stage { height: 350px; }
+        }
+
+        @media (max-width: 480px) {
+            .grid-container { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glow Orbs -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <!-- Animasi Pembuka: Dua Pintu Menyilang -->
+    <div class="door-overlay" id="doorOverlay">
+        <div class="door-panel door-left">
+            <div class="door-badge"><i class="fa-solid fa-chart-line"></i> TRAD</div>
+        </div>
+        <div class="door-panel door-right">
+            <div class="door-badge">ING <i class="fa-solid fa-shield-halved"></i></div>
+        </div>
+    </div>
+
+    <!-- Pita Informasi Pasar & Kategori -->
+    <div class="market-ticker" aria-hidden="true">
+        <div class="ticker-track">
+            <span class="ticker-item"><span class="ticker-tag">SAHAM ID</span> Stockbit • Ajaib <span class="ticker-up"><i class="fa-solid fa-circle-check"></i> Diawasi OJK</span></span>
+            <span class="ticker-item"><span class="ticker-tag">REKSA DANA & SBN</span> Bibit • Bareksa <span class="ticker-up"><i class="fa-solid fa-circle-check"></i> APERD Resmi</span></span>
+            <span class="ticker-item"><span class="ticker-tag">ASET KRIPTO</span> Pintu • Tokocrypto • Indodax • Reku • Upbit • Bittime <span class="ticker-up"><i class="fa-solid fa-shield-halved"></i> Berizin Resmi</span></span>
+            <span class="ticker-item"><span class="ticker-tag">GLOBAL & MULTI-ASET</span> Pluang • Nanovest • Gotrade • Mitrade <span class="ticker-up"><i class="fa-solid fa-globe"></i> Akses Pasar Global</span></span>
+            <!-- Duplikasi untuk looping mulus -->
+            <span class="ticker-item"><span class="ticker-tag">SAHAM ID</span> Stockbit • Ajaib <span class="ticker-up"><i class="fa-solid fa-circle-check"></i> Diawasi OJK</span></span>
+            <span class="ticker-item"><span class="ticker-tag">REKSA DANA & SBN</span> Bibit • Bareksa <span class="ticker-up"><i class="fa-solid fa-circle-check"></i> APERD Resmi</span></span>
+            <span class="ticker-item"><span class="ticker-tag">ASET KRIPTO</span> Pintu • Tokocrypto • Indodax • Reku • Upbit • Bittime <span class="ticker-up"><i class="fa-solid fa-shield-halved"></i> Berizin Resmi</span></span>
+            <span class="ticker-item"><span class="ticker-tag">GLOBAL & MULTI-ASET</span> Pluang • Nanovest • Gotrade • Mitrade <span class="ticker-up"><i class="fa-solid fa-globe"></i> Akses Pasar Global</span></span>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-pill">
+            <i class="fa-solid fa-crown"></i> Portal Kurasi Investasi & Trading
+        </div>
+        <h1>KUMPULAN APLIKASI TRADING TERPERCAYA</h1>
+        <p><i class="fa-solid fa-shield-halved" style="color: #38efff;"></i> Direktori terkurasi platform investasi saham, reksa dana, dan aset kripto resmi, aman, serta mudah diakses dalam satu portal modern.</p>
+
+        <!-- Ringkasan Cepat -->
+        <div class="hero-metrics">
+            <div class="metric-pill"><i class="fa-solid fa-layer-group"></i> 15 Platform Terkurasi</div>
+            <div class="metric-pill"><i class="fa-solid fa-check-double"></i> 3 Kategori Instrumen</div>
+            <div class="metric-pill"><i class="fa-solid fa-bolt"></i> Akses Langsung Situs Resmi</div>
+        </div>
+
+        <!-- Pencarian & Filter Kategori -->
+        <div class="controls-area">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" class="search-input" placeholder="Cari aplikasi (misal: Stockbit, Bibit, Pintu, Emas)..." aria-label="Cari aplikasi trading">
+                <button type="button" id="clearSearchBtn" class="clear-search" aria-label="Hapus pencarian">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <div class="filter-bar">
+                <button type="button" class="filter-btn active" data-filter="all">
+                    <i class="fa-solid fa-border-all"></i> Semua (15)
+                </button>
+                <button type="button" class="filter-btn" data-filter="saham">
+                    <i class="fa-solid fa-chart-line"></i> Saham & Trading
+                </button>
+                <button type="button" class="filter-btn" data-filter="reksadana">
+                    <i class="fa-solid fa-seedling"></i> Reksa Dana & SBN
+                </button>
+                <button type="button" class="filter-btn" data-filter="kripto">
+                    <i class="fa-brands fa-bitcoin"></i> Aset Kripto
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Slide Kartu Bertumpuk Interaktif -->
+        <section class="stack-showcase" aria-label="Sorotan Kartu Bertumpuk">
+            <div class="section-head">
+                <div class="section-title-group">
+                    <h2><i class="fa-solid fa-layer-group"></i> Sorotan Kartu Bertumpuk</h2>
+                    <p>Geser layar, gunakan tombol panah keyboard (← / →), atau klik tombol navigasi untuk memutar kartu.</p>
+                </div>
+                <div class="stack-controls">
+                    <button type="button" class="stack-btn" id="prevStackBtn" aria-label="Kartu Sebelumnya">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <span class="stack-counter" id="stackCounter">1 / 15</span>
+                    <button type="button" class="stack-btn" id="nextStackBtn" aria-label="Kartu Berikutnya">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="stack-stage" id="stackStage"></div>
+        </section>
+
+        <!-- Judul Direktori & Status Filter -->
+        <div class="directory-header">
+            <h2><i class="fa-solid fa-grid-2"></i> Direktori Lengkap Aplikasi</h2>
+            <span class="result-status" id="resultStatus">Menampilkan 15 dari 15 platform</span>
+        </div>
+
+        <!-- Grid 15 Kotak Penuh (5 kesamping x 3 kebawah) -->
+        <div class="grid-container" id="tradingGrid">
+            
+            <!-- 1. Stockbit -->
+            <a href="https://stockbit.com/" target="_blank" rel="noopener noreferrer" class="card" data-category="saham" data-name="stockbit saham komunitas sekuritas">
+                <span class="reg-tag">OJK • IDX</span>
+                <span class="cat-tag">Saham</span>
+                <div class="card-img-wrapper logo-box">
+                    <img src="stockbit.png" alt="Stockbit Logo" onerror="this.onerror=null; this.parentNode.classList.remove('logo-box'); this.parentNode.innerHTML='<div class=\'icon-circle\'><i class=\'fa-solid fa-chart-line card-icon\'></i></div>';">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Stockbit</h2>
+                        <p class="card-desc">Investasi Saham & Komunitas</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 2. Bibit -->
+            <a href="https://bibit.id/id" target="_blank" rel="noopener noreferrer" class="card" data-category="reksadana" data-name="bibit reksa dana obligasi sbn">
+                <span class="reg-tag">OJK • APERD</span>
+                <span class="cat-tag">Reksa Dana</span>
+                <div class="card-img-wrapper logo-box">
+                    <img src="bibit.png" alt="Bibit Logo" onerror="this.onerror=null; this.parentNode.classList.remove('logo-box'); this.parentNode.innerHTML='<div class=\'icon-circle\'><i class=\'fa-solid fa-seedling card-icon\'></i></div>';">
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Bibit</h2>
+                        <p class="card-desc">Aplikasi Reksa Dana & Obligasi</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 3. Mitrade -->
+            <a href="https://www.mitrade.com/en" target="_blank" rel="noopener noreferrer" class="card" data-category="saham" data-name="mitrade cfd forex komoditas indeks">
+                <span class="reg-tag">Global Regulated</span>
+                <span class="cat-tag">CFD & Forex</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-chart-simple card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Mitrade</h2>
+                        <p class="card-desc">Trading CFD, Forex & Komoditas</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 4. Ajaib -->
+            <a href="https://ajaib.co.id/" target="_blank" rel="noopener noreferrer" class="card" data-category="saham" data-name="ajaib saham kripto reksa dana">
+                <span class="reg-tag">OJK • Resmi</span>
+                <span class="cat-tag">Saham & Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-wand-magic-sparkles card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Ajaib</h2>
+                        <p class="card-desc">Investasi Saham & Kripto Mudah</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 5. Pluang -->
+            <a href="https://pluang.com/" target="_blank" rel="noopener noreferrer" class="card" data-category="saham" data-name="pluang emas saham as kripto multi aset">
+                <span class="reg-tag">Resmi ID</span>
+                <span class="cat-tag">Multi-Aset</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-coins card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Pluang</h2>
+                        <p class="card-desc">Investasi Emas, Saham AS & Kripto</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 6. Nanovest -->
+            <a href="https://www.nanovest.io/" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="nanovest saham as kripto digital">
+                <span class="reg-tag">Resmi ID</span>
+                <span class="cat-tag">Kripto & AS</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-bolt card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Nanovest</h2>
+                        <p class="card-desc">Investasi Saham AS & Kripto</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 7. Gotrade -->
+            <a href="https://www.heygotrade.com/en/" target="_blank" rel="noopener noreferrer" class="card" data-category="saham" data-name="gotrade saham as fraksional us stocks">
+                <span class="reg-tag">US Market</span>
+                <span class="cat-tag">Saham AS</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-globe card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Gotrade</h2>
+                        <p class="card-desc">Trading Saham AS Fraksional</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 8. Bittime -->
+            <a href="https://www.bittime.com/" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="bittime aset kripto bitcoin crypto">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-bitcoin-sign card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Bittime</h2>
+                        <p class="card-desc">Platform Jual Beli Aset Kripto</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 9. Pintu -->
+            <a href="https://pintu.co.id/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="pintu kripto bitcoin ethereum">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-door-open card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Pintu</h2>
+                        <p class="card-desc">Aplikasi Kripto Simpel & Aman</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 10. Reku -->
+            <a href="https://www.reku.id/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="reku rekeningku aset kripto">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-scale-balanced card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Reku</h2>
+                        <p class="card-desc">Investasi Aset Kripto Terpercaya</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 11. Tokocrypto -->
+            <a href="https://www.tokocrypto.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="tokocrypto pertukaran aset kripto">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-wallet card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Tokocrypto</h2>
+                        <p class="card-desc">Pertukaran Aset Kripto Terbesar</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 12. Upbit -->
+            <a href="https://www.id.upbit.com/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="upbit indonesia bursa kripto global">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-arrow-trend-up card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Upbit Indonesia</h2>
+                        <p class="card-desc">Bursa Kripto Global & Lokal</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 13. Indodax -->
+            <a href="https://indodax.com/" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="indodax marketplace aset kripto indonesia">
+                <span class="reg-tag">Berizin ID</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-cubes card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Indodax</h2>
+                        <p class="card-desc">Marketplace Aset Kripto Indonesia</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 14. Tokocrypto Official -->
+            <a href="https://www.tokocrypto.com/" target="_blank" rel="noopener noreferrer" class="card" data-category="kripto" data-name="tokocrypto official trading kripto resmi">
+                <span class="reg-tag">Official Portal</span>
+                <span class="cat-tag">Kripto</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-shield-halved card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Tokocrypto Official</h2>
+                        <p class="card-desc">Trading Kripto Berizin Resmi</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+            <!-- 15. Bareksa -->
+            <a href="https://www.bareksa.com/?gad_source=1&gad_campaignid=24430746394&gbraid=0AAAAADlK-JhaoazNsnoDmF9zmV_vqwcWe&gclid=CjwKCAiAquDXBhApEiwAoyNqBBcO2j_kUiOyEmwNloP-rkAMHDS5G40EADsQ-OYxBKLoDycF7NxILRoCTT8QAvD_BwE" target="_blank" rel="noopener noreferrer" class="card" data-category="reksadana" data-name="bareksa reksa dana sbn emas">
+                <span class="reg-tag">OJK • APERD</span>
+                <span class="cat-tag">Reksa Dana</span>
+                <div class="card-img-wrapper">
+                    <div class="icon-circle"><i class="fa-solid fa-chart-pie card-icon"></i></div>
+                </div>
+                <div class="card-content">
+                    <div>
+                        <h2 class="card-title">Bareksa</h2>
+                        <p class="card-desc">Super App Investasi Reksa Dana & SBN</p>
+                    </div>
+                    <span class="badge"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Website</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Pesan jika pencarian tidak ditemukan -->
+        <div class="empty-state" id="emptyState">
+            <i class="fa-solid fa-magnifying-glass-minus"></i>
+            <h3>Aplikasi tidak ditemukan</h3>
+            <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 0.3rem;">Coba gunakan kata kunci lain atau pilih kategori <strong>Semua (15)</strong>.</p>
+        </div>
+
+        <!-- Panduan Keamanan Investasi -->
+        <section class="safety-banner" aria-label="Panduan Keamanan Trading">
+            <div class="safety-item">
+                <div class="safety-icon"><i class="fa-solid fa-building-shield"></i></div>
+                <div>
+                    <h3>Pastikan Legalitas Resmi</h3>
+                    <p>Selalu periksa status izin resmi platform melalui lembaga pengawas berwenang sebelum bertransaksi.</p>
+                </div>
+            </div>
+            <div class="safety-item">
+                <div class="safety-icon"><i class="fa-solid fa-lock"></i></div>
+                <div>
+                    <h3>Aktifkan Keamanan Ganda (2FA)</h3>
+                    <p>Gunakan autentikasi dua faktor dan jangan pernah membagikan kode OTP atau kata sandi kepada siapa pun.</p>
+                </div>
+            </div>
+            <div class="safety-item">
+                <div class="safety-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div>
+                    <h3>Pahami Profil Risiko</h3>
+                    <p>Sesuaikan instrumen saham, reksa dana, maupun aset kripto dengan tujuan keuangan dan toleransi risiko Anda.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <span class="dev-title"><i class="fa-solid fa-code" style="color: #38efff;"></i> Website ini dibuat dan dikembangkan oleh:</span>
+            
+            <div class="developers-box">
+                <div class="dev-card">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>IRSYAD</span>
+                </div>
+                <div class="dev-card">
+                    <i class="fa-solid fa-user-gear"></i>
+                    <span>HARUN</span>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <span class="contact-label">Kontak Pembuat Utama:</span>
+                <a href="https://www.instagram.com/irsy.admaulana19/" target="_blank" rel="noopener noreferrer" class="ig-btn">
+                    <i class="fa-brands fa-instagram"></i> @irsy.admaulana19
+                </a>
+            </div>
+
+            <p class="copyright">
+                &copy; 2026 <strong>KUMPULAN APLIKASI TRADING TERPERCAYA</strong>. All Rights Reserved. <br>
+                Designed & Developed by <strong>IRSYAD</strong> & <strong>HARUN</strong>.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Hapus overlay pintu setelah animasi selesai
+        setTimeout(() => {
+            const overlay = document.getElementById('doorOverlay');
+            if (overlay) overlay.remove();
+        }, 1800);
+
+        // Data & Logika Stacked Card Slider
+        const appsData = [
+            { name: "Stockbit", tag: "Saham", reg: "OJK • IDX", desc: "Investasi Saham & Komunitas", url: "https://stockbit.com/", img: "stockbit.png", icon: "fa-chart-line", accent: "#38efff" },
+            { name: "Bibit", tag: "Reksa Dana", reg: "OJK • APERD", desc: "Aplikasi Reksa Dana & Obligasi", url: "https://bibit.id/id", img: "bibit.png", icon: "fa-seedling", accent: "#4ade80" },
+            { name: "Mitrade", tag: "CFD & Forex", reg: "Global Regulated", desc: "Trading CFD, Forex & Komoditas", url: "https://www.mitrade.com/en", icon: "fa-chart-simple", accent: "#38efff" },
+            { name: "Ajaib", tag: "Saham & Kripto", reg: "OJK • Resmi", desc: "Investasi Saham & Kripto Mudah", url: "https://ajaib.co.id/", icon: "fa-wand-magic-sparkles", accent: "#38efff" },
+            { name: "Pluang", tag: "Multi-Aset", reg: "Resmi ID", desc: "Investasi Emas, Saham AS & Kripto", url: "https://pluang.com/", icon: "fa-coins", accent: "#38efff" },
+            { name: "Nanovest", tag: "Kripto & AS", reg: "Resmi ID", desc: "Investasi Saham AS & Kripto", url: "https://www.nanovest.io/", icon: "fa-bolt", accent: "#fb7185" },
+            { name: "Gotrade", tag: "Saham AS", reg: "US Market", desc: "Trading Saham AS Fraksional", url: "https://www.heygotrade.com/en/", icon: "fa-globe", accent: "#38efff" },
+            { name: "Bittime", tag: "Kripto", reg: "Berizin ID", desc: "Platform Jual Beli Aset Kripto", url: "https://www.bittime.com/", icon: "fa-bitcoin-sign", accent: "#fb7185" },
+            { name: "Pintu", tag: "Kripto", reg: "Berizin ID", desc: "Aplikasi Kripto Simpel & Aman", url: "https://pintu.co.id/?utm_source=chatgpt.com", icon: "fa-door-open", accent: "#fb7185" },
+            { name: "Reku", tag: "Kripto", reg: "Berizin ID", desc: "Investasi Aset Kripto Terpercaya", url: "https://www.reku.id/?utm_source=chatgpt.com", icon: "fa-scale-balanced", accent: "#fb7185" },
+            { name: "Tokocrypto", tag: "Kripto", reg: "Berizin ID", desc: "Pertukaran Aset Kripto Terbesar", url: "https://www.tokocrypto.com/?utm_source=chatgpt.com", icon: "fa-wallet", accent: "#fb7185" },
+            { name: "Upbit Indonesia", tag: "Kripto", reg: "Berizin ID", desc: "Bursa Kripto Global & Lokal", url: "https://www.id.upbit.com/?utm_source=chatgpt.com", icon: "fa-arrow-trend-up", accent: "#fb7185" },
+            { name: "Indodax", tag: "Kripto", reg: "Berizin ID", desc: "Marketplace Aset Kripto Indonesia", url: "https://indodax.com/", icon: "fa-cubes", accent: "#fb7185" },
+            { name: "Tokocrypto Official", tag: "Kripto", reg: "Official Portal", desc: "Trading Kripto Berizin Resmi", url: "https://www.tokocrypto.com/", icon: "fa-shield-halved", accent: "#fb7185" },
+            { name: "Bareksa", tag: "Reksa Dana", reg: "OJK • APERD", desc: "Super App Investasi Reksa Dana & SBN", url: "https://www.bareksa.com/?gad_source=1&gad_campaignid=24430746394&gbraid=0AAAAADlK-JhaoazNsnoDmF9zmV_vqwcWe&gclid=CjwKCAiAquDXBhApEiwAoyNqBBcO2j_kUiOyEmwNloP-rkAMHDS5G40EADsQ-OYxBKLoDycF7NxILRoCTT8QAvD_BwE", icon: "fa-chart-pie", accent: "#4ade80" }
+        ];
+
+        const stackStage = document.getElementById('stackStage');
+        const stackCounter = document.getElementById('stackCounter');
+        const prevStackBtn = document.getElementById('prevStackBtn');
+        const nextStackBtn = document.getElementById('nextStackBtn');
+
+        let activeIndex = 0;
+        let autoSlideTimer = null;
+
+        function renderStack() {
+            stackStage.innerHTML = '';
+            const total = appsData.length;
+
+            for (let depth = 3; depth >= 0; depth--) {
+                const idx = (activeIndex + depth) % total;
+                const app = appsData[idx];
+
+                const cardEl = document.createElement('div');
+                cardEl.className = `stack-card ${depth === 0 ? 'is-top' : ''}`;
+                cardEl.style.setProperty('--stack-accent', app.accent);
+                cardEl.style.zIndex = 10 - depth;
+
+                const translateY = depth * 12;
+                const translateX = depth * 10;
+                const rotateDeg = depth === 0 ? 0 : (depth % 2 === 0 ? -2.2 * depth : 2.2 * depth);
+                const scale = 1 - depth * 0.045;
+                const opacity = depth === 0 ? 1 : Math.max(0.45, 0.9 - depth * 0.16);
+
+                cardEl.style.transform = `translate3d(${translateX}px, ${translateY}px, ${-depth * 30}px) rotate(${rotateDeg}deg) scale(${scale})`;
+                cardEl.style.opacity = opacity;
+                cardEl.style.pointerEvents = depth === 0 ? 'auto' : 'none';
+
+                const visualHtml = app.img
+                    ? `<img src="${app.img}" alt="${app.name}" onerror="this.onerror=null; this.parentNode.classList.remove('logo-light'); this.parentNode.innerHTML='<i class=\\'fa-solid ${app.icon}\\'></i>';">`
+                    : `<i class="fa-solid ${app.icon}"></i>`;
+
+                cardEl.innerHTML = `
+                    <div class="stack-top-row">
+                        <span><i class="fa-solid fa-layer-group"></i> ${app.tag}</span>
+                        <span class="stack-reg-badge">${app.reg}</span>
+                    </div>
+                    <div class="stack-visual ${app.img ? 'logo-light' : ''}">
+                        ${visualHtml}
+                    </div>
+                    <div class="stack-info">
+                        <h3>${app.name}</h3>
+                        <p>${app.desc}</p>
+                    </div>
+                    <div class="stack-actions">
+                        <a href="${app.url}" target="_blank" rel="noopener noreferrer" class="stack-visit-btn">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Kunjungi
+                        </a>
+                        <button type="button" class="stack-next-chip" onclick="cycleNext()">
+                            Geser <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+
+                if (depth === 0) {
+                    cardEl.addEventListener('mousemove', (e) => {
+                        const rect = cardEl.getBoundingClientRect();
+                        const x = (e.clientX - rect.left) / rect.width - 0.5;
+                        const y = (e.clientY - rect.top) / rect.height - 0.5;
+                        cardEl.style.transform = `translate3d(0px, -4px, 0px) rotateX(${-y * 10}deg) rotateY(${x * 12}deg) scale(1.01)`;
+                    });
+
+                    cardEl.addEventListener('mouseleave', () => {
+                        cardEl.style.transform = `translate3d(0px, 0px, 0px) rotate(0deg) scale(1)`;
+                    });
+                }
+
+                stackStage.appendChild(cardEl);
+            }
+
+            stackCounter.textContent = `${activeIndex + 1} / ${total}`;
+        }
+
+        function cycleNext() {
+            activeIndex = (activeIndex + 1) % appsData.length;
+            renderStack();
+        }
+
+        function cyclePrev() {
+            activeIndex = (activeIndex - 1 + appsData.length) % appsData.length;
+            renderStack();
+        }
+
+        function startAutoSlide() {
+            stopAutoSlide();
+            autoSlideTimer = setInterval(cycleNext, 4500);
+        }
+
+        function stopAutoSlide() {
+            if (autoSlideTimer) clearInterval(autoSlideTimer);
+        }
+
+        nextStackBtn.addEventListener('click', () => {
+            cycleNext();
+            startAutoSlide();
+        });
+
+        prevStackBtn.addEventListener('click', () => {
+            cyclePrev();
+            startAutoSlide();
+        });
+
+        stackStage.addEventListener('mouseenter', stopAutoSlide);
+        stackStage.addEventListener('mouseleave', startAutoSlide);
+
+        // Navigasi Keyboard (Panah Kiri & Kanan)
+        document.addEventListener('keydown', (e) => {
+            if (document.activeElement.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight') {
+                cycleNext();
+                startAutoSlide();
+            } else if (e.key === 'ArrowLeft') {
+                cyclePrev();
+                startAutoSlide();
+            }
+        });
+
+        // Touch Swipe untuk HP
+        let touchStartX = 0;
+        stackStage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            stopAutoSlide();
+        }, { passive: true });
+
+        stackStage.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 45) {
+                cycleNext();
+            } else if (touchEndX - touchStartX > 45) {
+                cyclePrev();
+            }
+            startAutoSlide();
+        }, { passive: true });
+
+        renderStack();
+        startAutoSlide();
+
+        // Logika Filter Kategori & Pencarian Langsung pada Grid 15 Kartu
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('.card');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const resultStatus = document.getElementById('resultStatus');
+        const emptyState = document.getElementById('emptyState');
+
+        let currentCategory = 'all';
+
+        function applyFilters() {
+            const query = searchInput.value.trim().toLowerCase();
+            clearSearchBtn.style.display = query ? 'block' : 'none';
+
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const keywords = (card.getAttribute('data-name') || '') + ' ' + card.textContent.toLowerCase();
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                const matchesQuery = !query || keywords.includes(query);
+
+                if (matchesCategory && matchesQuery) {
+                    card.classList.remove('hidden-card');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden-card');
+                }
+            });
+
+            resultStatus.textContent = `Menampilkan ${visibleCount} dari ${cards.length} platform`;
+            emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-filter');
+                applyFilters();
+            });
+        });
+
+        searchInput.addEventListener('input', applyFilters);
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            applyFilters();
+            searchInput.focus();
+        });
+    </script>
+
+</body>
+</html>
